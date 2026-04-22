@@ -1,0 +1,6 @@
+file(GLOB_RECURSE sources CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/include/*.hpp" "*.hpp" "*.cpp")
+add_library(oui ${sources})
+source_group(TREE ${CMAKE_SOURCE_DIR} FILES ${sources})
+target_include_directories(oui PUBLIC "${CMAKE_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_features(oui PUBLIC cxx_std_20)
+set_target_properties(oui PROPERTIES FOLDER oui)
