@@ -1,11 +1,10 @@
 #pragma once
 
-#include "widget.hpp"
+#include "oui/core/widget_interface.hpp"
 
 namespace oui
 {
-
-struct button : widget<button>
+struct button : widget_interface<button>
 {
 public:
     button() = default;
@@ -14,5 +13,4 @@ public:
     button(button&&) noexcept = default;
     auto operator=(button&&) noexcept -> button& = default;
 };
-
 } // namespace oui

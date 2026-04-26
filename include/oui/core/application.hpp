@@ -3,13 +3,12 @@
 #include <concepts>
 #include <memory>
 
-#include "../widgets/window.hpp"
+#include "oui/widgets/window.hpp"
 
 #include "internal/event_manager.hpp"
 
 namespace oui
 {
-
 struct application
 {
 public:
@@ -34,8 +33,16 @@ public:
     /// @note This function blocks stuck the calling thread
     void execute();
 
+    /// @brief Set the main window of the applicatio
+    /// @param[in] main_wnd Main window
+    /// @return Self
     auto ui(window&& main_wnd) -> application&;
 
+    /// @brief Signal an event to the application
+    /// @tparam ...Args Event constructor arguments
+    /// @tparam Event Event type, must be derived from @ref oui::event
+    /// @param ...args Arguments
+    /// @return Self
     template<std::derived_from<event> Event, class... Args>
     auto signal(Args&&... args) -> application&
     {
@@ -50,5 +57,4 @@ private:
 
     internal::event_manager m_event_manager{};
 };
-
 } // namespace oui

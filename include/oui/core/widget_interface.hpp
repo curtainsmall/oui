@@ -12,37 +12,37 @@ struct base_widget
 };
 
 template<class>
-class widget;
+class widget_interface;
 
 namespace internal
 {
 
 template<class Widget>
 concept widget_like = requires(std::decay_t<Widget>* ptr) {
-    []<class Derived>(widget<Derived>*) {
+    []<class Derived>(widget_interface<Derived>*) {
     }(ptr);
 };
 
 } // namespace internal
 
 template<class Derived>
-struct widget : base_widget
+struct widget_interface : base_widget
 {
 public:
     using derived_type = Derived;
 
 public:
-    widget() = default;
-    ~widget()
+    widget_interface() = default;
+    ~widget_interface()
     {
-        static_assert(std::derived_from<Derived, widget<Derived>>);
+        static_assert(std::derived_from<Derived, widget_interface<Derived>>);
     }
 
-    widget(const widget&) = delete;
-    auto operator=(const widget&) -> widget& = delete;
+    widget_interface(const widget_interface&) = delete;
+    auto operator=(const widget_interface&) -> widget_interface& = delete;
 
-    widget(widget&&) noexcept = default;
-    auto operator=(widget&&) noexcept -> widget& = default;
+    widget_interface(widget_interface&&) noexcept = default;
+    auto operator=(widget_interface&&) noexcept -> widget_interface& = default;
 
     template<internal::widget_like... Widget>
     auto enclose(Widget&&... widgets) & -> derived_type&
